@@ -7,8 +7,8 @@ TiO<sub>2</sub> anatase, the RPA@PBE correlation energy of Si, and the RPA@PBE c
 an electronic temperature of 1000 K.
 The calculations are meant as examples and benchmarks for RI-RS GW and RPA with k-points in CP2K.
 
-- **Machine:** Noctua 2 at PC2 Paderborn, nodes with 2 × AMD EPYC 7763 (128 cores per node, 768 GB RAM per node)
-- **Layout:** 8 OpenMP threads per MPI rank, i.e. (cores / 8) MPI ranks × 8 OpenMP threads (16 MPI ranks per node).
+- **Machine:** Noctua2 at PC2 Paderborn, AMD EPYC 7763 (128 cores per node, 768 GB RAM per node)
+- **Layout:** 8 OpenMP threads per MPI rank, i.e. (cores / 8) MPI ranks × 8 OpenMP threads.
 
 ## Results
 
