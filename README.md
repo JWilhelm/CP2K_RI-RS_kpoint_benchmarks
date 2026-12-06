@@ -27,3 +27,20 @@ RPA@PBE correlation energies *E*<sub>c</sub>:
 |---|---|---|---|---|---|---|---|
 | [5](5_RPA_Si_ccGRB-Q/) | Si | ccGRB-Q-q4 | 8x8x8 | 0 K | 128 | 185 | -11.458 |
 | [6](6_RPA_Al_ccGRB-Q_1000K/) | Al (metal) | ccGRB-Q-q3 | 12x12x12 | 1000 K | 128 | 601 | -4.876 |
+
+Fast cases for a 32-core performance tester (each below 3 minutes on 32 cores, smaller basis sets and k-meshes than
+cases 1-6, so the results are not basis-set converged; case 7 is the input of case 1):
+
+| Case | Method | System | Basis | k-mesh | Cores | Wall time (s) | Result (eV) |
+|---|---|---|---|---|---|---|---|
+| [7](7_GW_MoS2_monolayer_aug-SZ2_k16/) | G<sub>0</sub>W<sub>0</sub>@PBE+SOC | MoS₂ monolayer | aug-SZV-MOLOPT-GTH-tier-2 | 16x16x1 | 32 | 136 | gap at K 2.361 |
+| [8](8_GW_MoS2_monolayer_DZVP-SR_k12/) | G<sub>0</sub>W<sub>0</sub>@PBE+SOC | MoS₂ monolayer | DZVP-MOLOPT-SR-GTH | 12x12x1 | 32 | 46 | gap at K 2.433 |
+| [9](9_GW_WSe2_monolayer_aug-SZ2_k12/) | G<sub>0</sub>W<sub>0</sub>@PBE+SOC | WSe₂ monolayer | aug-SZV-MOLOPT-GTH-tier-2 | 12x12x1 | 32 | 78 | gap at K 1.932 |
+| [10](10_GW_WSe2_monolayer_DZVP-SR_k12/) | G<sub>0</sub>W<sub>0</sub>@PBE+SOC | WSe₂ monolayer | DZVP-MOLOPT-SR-GTH | 12x12x1 | 32 | 45 | gap at K 2.053 |
+| [11](11_GW_Si_aug-SZ2_k8/) | G<sub>0</sub>W<sub>0</sub>@PBE+SOC | Si | aug-SZV-MOLOPT-GTH-tier-2 | 8x8x8 | 32 | 77 | indirect gap 1.086 |
+| [12](12_GW_Si_DZVP-SR_k8/) | G<sub>0</sub>W<sub>0</sub>@PBE+SOC | Si | DZVP-MOLOPT-SR-GTH | 8x8x8 | 32 | 39 | indirect gap 1.267 |
+| [13](13_RPA_Si_ccGRB-T_k6/) | RPA@PBE | Si | ccGRB-T-q4 | 6x6x6 | 32 | 64 | *E*<sub>c</sub> = -10.637 |
+| [14](14_RPA_Si_ccGRB-D_k8/) | RPA@PBE | Si | ccGRB-D-q4 | 8x8x8 | 32 | 16 | *E*<sub>c</sub> = -8.450 |
+
+Cases 7-14 ran with 4 MPI ranks × 8 OpenMP threads, four cases at the same time on one Noctua2 node
+(`sbatch -N 1 --ntasks-per-node=4 ../run.sbatch` runs one case alone on 32 cores).
