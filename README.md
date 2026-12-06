@@ -41,6 +41,10 @@ cases 1-6, so the results are not basis-set converged; case 7 is the input of ca
 | [12](12_GW_Si_DZVP-SR_k8/) | G<sub>0</sub>W<sub>0</sub>@PBE+SOC | Si | DZVP-MOLOPT-SR-GTH | 8x8x8 | 32 | 39 | indirect gap 1.267 |
 | [13](13_RPA_Si_ccGRB-T_k6/) | RPA@PBE | Si | ccGRB-T-q4 | 6x6x6 | 32 | 64 | *E*<sub>c</sub> = -10.637 |
 | [14](14_RPA_Si_ccGRB-D_k8/) | RPA@PBE | Si | ccGRB-D-q4 | 8x8x8 | 32 | 16 | *E*<sub>c</sub> = -8.450 |
+| [15](15_RPA_Al_ccGRB-T_k12_1000K/) | RPA@PBE, 1000 K | Al (metal) | ccGRB-T-q3 | 12x12x12 | 32 | 161 | *E*<sub>c</sub> = -4.680 |
+| [16](16_RPA_Al_ccGRB-D_k12_1000K/) | RPA@PBE, 1000 K | Al (metal) | ccGRB-D-q3 | 12x12x12 | 32 | 38 | *E*<sub>c</sub> = -3.920 |
 
-Cases 7-14 ran with 4 MPI ranks × 8 OpenMP threads, four cases at the same time on one Noctua2 node
+Cases 7-16 ran with 4 MPI ranks × 8 OpenMP threads, four cases at the same time on one Noctua2 node
 (`sbatch -N 1 --ntasks-per-node=4 ../run.sbatch` runs one case alone on 32 cores).
+
+The metallic cases 6, 15 and 16 need RI-RS RPA for metals from the open pull request [cp2k/cp2k#6781](https://github.com/cp2k/cp2k/pull/6781) (commit a38bc84e10); with the current CP2K master they stop in AUTO_RI with "Periodic AUTO_RI k-averaged training requires a finite positive gap". All other cases ran with the current CP2K master (commit 4b1c2b1e14).
